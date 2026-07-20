@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>eSTOCK</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/app-extra.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+
+                <i class="fa-solid fa-boxes-stacked"></i>
+
+            </div>
+
+            <div>
+
+                <h2>eSTOCK</h2>
+
+                <span>Controle Inteligente</span>
+
+            </div>
+
+        </div>
+
+        <ul class="menu">
+
+            <li class="active"
+                onclick="showSection('dashboard',this)">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                Dashboard
+
+            </li>
+
+            <li onclick="showSection('produtos',this)">
+
+                <i class="fa-solid fa-box"></i>
+
+                Produtos
+
+            </li>
+
+            <li onclick="showSection('fornecedores',this)">
+
+                <i class="fa-solid fa-truck"></i>
+
+                Fornecedores
+
+            </li>
+
+            <li onclick="showSection('pedidos',this)">
+
+                <i class="fa-solid fa-file-invoice"></i>
+
+                Pedidos
+
+            </li>
+
+            <li onclick="showSection('alertas',this)">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                Alertas
+
+            </li>
+
+            <li onclick="showSection('ia',this)">
+
+                <i class="fa-solid fa-robot"></i>
+
+                IA Assistant
+
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>Bem-vinda ao eSTOCK</h1>
+
+                <span>Controle completo do seu estoque</span>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        placeholder="Pesquisar produtos...">
+
+                </div>
+
+                <div class="user-menu" id="userMenu">
+
+                    <button class="avatar" id="avatarBtn" type="button" title="Perfil">
+                        GM
+                    </button>
+
+                    <div class="user-dropdown" id="userDropdown" hidden>
+
+                        <div class="user-dropdown-header">
+                            <div class="avatar" id="dropdownAvatar">GM</div>
+                            <div>
+                                <strong id="dropdownNome">Usuária</strong>
+                                <span id="dropdownEmail">—</span>
+                            </div>
+                        </div>
+
+                        <button class="user-dropdown-item danger" id="btnSair" type="button">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            Sair
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- DASHBOARD -->
+
+        <section
+            id="dashboard"
+            class="section active">
+
+            <h2>
+
+                Dashboard
+
+            </h2>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <div>
+
+                        <span>Produtos</span>
+
+                        <h3 id="cardProdutos">
+
+                            --
+
+                        </h3>
+
+                    </div>
+
+                    <i class="fa-solid fa-box"></i>
+
+                </div>
+
+                <div class="card">
+
+                    <div>
+
+                        <span>Fornecedores</span>
+
+                        <h3 id="cardFornecedores">
+
+                            --
+
+                        </h3>
+
+                    </div>
+
+                    <i class="fa-solid fa-truck"></i>
+
+                </div>
+
+                <div class="card">
+
+                    <div>
+
+                        <span>Pedidos</span>
+
+                        <h3 id="cardPedidos">
+
+                            --
+
+                        </h3>
+
+                    </div>
+
+                    <i class="fa-solid fa-file-invoice"></i>
+
+                </div>
+
+                <div class="card">
+
+                    <div>
+
+                        <span>Alertas</span>
+
+                        <h3 id="cardAlertas">
+
+                            --
+
+                        </h3>
+
+                    </div>
+
+                    <i class="fa-solid fa-bell"></i>
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <h3>
+
+                    Resumo do Sistema
+
+                </h3>
+
+                <p>
+
+                    Utilize o menu lateral para acessar os módulos do
+                    sistema.
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- PRODUTOS -->
+
+        <section
+            id="produtos"
+            class="section">
+
+            <div class="section-header">
+
+                <h2>
+
+                    Produtos
+
+                </h2>
+
+                <button class="primary-btn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Novo Produto
+
+                </button>
+
+            </div>
+
+            <div class="panel">
+
+                <form id="produtoForm">
+
+                    <input
+                        id="produtoNome"
+                        type="text"
+                        placeholder="Nome">
+
+                    <input
+                        id="produtoCategoria"
+                        type="text"
+                        placeholder="Categoria">
+
+                    <input
+                        id="produtoCodigo"
+                        type="text"
+                        placeholder="Código">
+
+                    <input
+                        id="produtoValidade"
+                        type="datetime-local">
+
+                    <input
+                        id="produtoQuantidade"
+                        type="number"
+                        placeholder="Quantidade">
+
+                    <input
+                        id="produtoMinimo"
+                        type="number"
+                        placeholder="Quantidade mínima">
+
+                    <input
+                        id="produtoPreco"
+                        type="number"
+                        step="0.01"
+                        placeholder="Preço">
+
+                    <button
+                        type="submit"
+                        class="primary-btn">
+
+                        Salvar Produto
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div
+                id="produtosList"
+                class="cards-list">
+
+            </div>
+
+        </section>
+        <!-- ================= FORNECEDORES ================= -->
+
+        <section
+            id="fornecedores"
+            class="section">
+
+            <div class="section-header">
+
+                <h2>Fornecedores</h2>
+
+                <button class="primary-btn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Novo Fornecedor
+
+                </button>
+
+            </div>
+
+            <div class="panel">
+
+                <form id="fornecedorForm">
+
+                    <input
+                        id="fornecedorNome"
+                        type="text"
+                        placeholder="Nome">
+
+                    <input
+                        id="fornecedorContato"
+                        type="text"
+                        placeholder="Contato">
+
+                    <input
+                        id="fornecedorCondicoes"
+                        type="text"
+                        placeholder="Condições de pagamento">
+
+                    <button
+                        class="primary-btn"
+                        type="submit">
+
+                        Salvar Fornecedor
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div
+                id="fornecedoresList"
+                class="cards-list">
+
+            </div>
+
+        </section>
+
+
+
+
+
+        <!-- ================= PEDIDOS ================= -->
+
+        <section
+            id="pedidos"
+            class="section">
+
+            <div class="section-header">
+
+                <h2>Pedidos</h2>
+
+                <button class="primary-btn" id="btnNovoPedido">
+                    <i class="fa-solid fa-plus"></i>
+                    Novo Pedido
+                </button>
+
+            </div>
+
+            <div class="panel" id="pedidoFormPanel" style="display:none">
+
+                <form id="pedidoForm">
+
+                    <select id="pedidoFornecedor" required>
+                        <option value="">Selecione o fornecedor</option>
+                    </select>
+
+                    <div id="pedidoItensList" style="grid-column:1/-1;display:flex;flex-direction:column;gap:12px"></div>
+
+                    <button
+                        type="button"
+                        class="btn-info"
+                        id="addItemPedido"
+                        style="grid-column:1/-1;width:auto;justify-self:start;padding:10px 18px">
+                        <i class="fa-solid fa-plus"></i>
+                        Adicionar item
+                    </button>
+
+                    <button type="submit" class="primary-btn">
+                        Criar Pedido
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="panel">
+
+                <div id="pedidosList"></div>
+
+            </div>
+
+        </section>
+
+
+
+
+
+        <!-- ================= ALERTAS ================= -->
+
+        <section
+            id="alertas"
+            class="section">
+
+            <div class="section-header">
+
+                <h2>Alertas</h2>
+
+                <button
+                    class="warning-btn"
+                    onclick="verificarAlertas()">
+
+                    <i class="fa-solid fa-arrows-rotate"></i>
+
+                    Verificar Alertas
+
+                </button>
+
+            </div>
+
+            <div class="panel">
+
+                <div id="alertasList"></div>
+
+            </div>
+
+        </section>
+
+
+
+
+
+        <!-- ================= IA ================= -->
+
+        <section
+            id="ia"
+            class="section">
+
+            <div class="section-header">
+
+                <h2>
+
+                    <i class="fa-solid fa-robot"></i>
+
+                    IA Assistant
+
+                </h2>
+
+            </div>
+
+            <div class="chat-panel">
+
+                <div class="chat-header">
+
+                    Faça perguntas sobre seu estoque em linguagem natural.
+
+                </div>
+
+                <form id="iaForm">
+
+                    <div class="chat-input">
+
+                        <input
+                            id="iaPergunta"
+                            type="text"
+                            placeholder="Ex.: Quais produtos vencem esta semana?">
+
+                        <button
+                            type="submit"
+                            class="primary-btn">
+
+                            <i class="fa-solid fa-paper-plane"></i>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <div id="iaResposta"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/auth-guard.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+
+</html>

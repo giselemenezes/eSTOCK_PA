@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>eSTOCK Scanner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            flex: 1;
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        #scanner-container {
+            background: #1a1a2e;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            position: relative;
+            aspect-ratio: 4/3;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #scanner-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #scanner-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        #scanner-overlay .scan-frame {
+            width: 70%;
+            height: 60%;
+            border: 3px solid rgba(102, 126, 234, 0.8);
+            border-radius: 10px;
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        #scanner-overlay .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #667eea;
+            animation: scan 2s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            50% { top: 100%; }
+            100% { top: 0; }
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .controls button {
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-start {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-start:hover {
+            background: #5a6fd6;
+            transform: scale(1.02);
+        }
+
+        .btn-start:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-manual {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn-manual:hover {
+            background: #ee5a24;
+        }
+
+        .btn-cancel {
+            background: #f8f9fa;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+
+        .btn-cancel:hover {
+            background: #e9ecef;
+        }
+
+        #result {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        #result.show {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #result h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        #result .info {
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        #result .info p {
+            margin: 5px 0;
+        }
+
+        #result .info .label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .btn-add {
+            width: 100%;
+            padding: 15px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-add:hover {
+            background: #218838;
+        }
+
+        .form-group {
+            margin: 15px 0;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #667eea;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 480px) {
+            .controls {
+                grid-template-columns: 1fr;
+            }
+            
+            #scanner-container {
+                min-height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📸 eSTOCK Scanner</h1>
+        <p>Leitura de código de barras para cadastro rápido</p>
+    </header>
+
+    <div class="container">
+        <div id="scanner-container">
+            <video id="video" playsinline></video>
+            <div id="scanner-overlay">
+                <div class="scan-frame">
+                    <div class="scan-line"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn-start" id="btn-start">📷 Iniciar Scanner</button>
+            <button class="btn-manual" id="btn-manual">⌨️ Inserir Manual</button>
+        </div>
+
+        <div id="result">
+            <h3>📦 Produto Encontrado</h3>
+            <div class="info" id="product-info">
+                <p><span class="label">Código:</span> <span id="codigo-barras"></span></p>
+                <p><span class="label">Nome:</span> <span id="produto-nome"></span></p>
+                <p><span class="label">Categoria:</span> <span id="produto-categoria"></span></p>
+                <p><span class="label">Preço:</span> R$ <span id="produto-preco"></span></p>
+                <p><span class="label">Quantidade Atual:</span> <span id="produto-quantidade"></span></p>
+                <p><span class="label">Status:</span> <span id="produto-status" class="status"></span></p>
+            </div>
+            <button class="btn-add" id="btn-add-quantidade">➕ Adicionar ao Estoque</button>
+        </div>
+
+        <div id="manual-form" style="display: none;">
+            <h3>Cadastro Manual</h3>
+            <div class="form-group">
+                <label for="manual-codigo">Código de Barras *</label>
+                <input type="text" id="manual-codigo" placeholder="Digite o código de barras" required>
+            </div>
+            <div class="form-group">
+                <label for="manual-nome">Nome do Produto *</label>
+                <input type="text" id="manual-nome" placeholder="Digite o nome do produto" required>
+            </div>
+            <div class="form-group">
+                <label for="manual-categoria">Categoria *</label>
+                <input type="text" id="manual-categoria" placeholder="Digite a categoria" required>
+            </div>
+            <div class="form-group">
+                <label for="manual-preco">Preço *</label>
+                <input type="number" id="manual-preco" placeholder="0.00" step="0.01" required>
+            </div>
+            <div class="form-group">
+                <label for="manual-quantidade">Quantidade</label>
+                <input type="number" id="manual-quantidade" value="1" min="1">
+            </div>
+            <div class="form-group">
+                <label for="manual-minimo">Quantidade Mínima</label>
+                <input type="number" id="manual-minimo" value="5" min="1">
+            </div>
+            <div class="form-group">
+                <label for="manual-validade">Data de Validade (opcional)</label>
+                <input type="date" id="manual-validade">
+            </div>
+            <button class="btn-add" id="btn-manual-salvar">💾 Salvar Produto</button>
+            <button class="btn-cancel" id="btn-manual-cancelar" style="margin-top: 10px; width: 100%; padding: 12px;">Cancelar</button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/@zxing/library@0.18.4/dist/zxinglibrary.min.js"></script>
+    <script src="js/scanner.js"></script>
+</body>
+</html>

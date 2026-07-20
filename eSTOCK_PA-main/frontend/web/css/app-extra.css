@@ -1,0 +1,101 @@
+/* ==========================================================
+   eSTOCK — EXTRAS DO TOPBAR (menu de perfil)
+   Depende das variáveis definidas em css/style.css (:root)
+========================================================== */
+
+.user-menu{
+    position:relative;
+}
+
+.user-menu .avatar{
+    border:none;
+    font-family:'Poppins',sans-serif;
+}
+
+.user-dropdown{
+    position:absolute;
+    top:calc(100% + 14px);
+    right:0;
+    width:250px;
+    background:white;
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    padding:10px;
+    z-index:50;
+    animation:scale .18s ease;
+}
+
+.user-dropdown[hidden]{
+    display:none;
+}
+
+.user-dropdown-header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:6px 8px 16px;
+    border-bottom:1px solid var(--border);
+    margin-bottom:8px;
+}
+
+.user-dropdown-header .avatar{
+    width:42px;
+    height:42px;
+    font-size:14px;
+    cursor:default;
+}
+
+.user-dropdown-header strong{
+    display:block;
+    font-size:14px;
+    font-weight:600;
+    color:var(--text);
+}
+
+.user-dropdown-header span{
+    font-size:12px;
+    color:var(--text-light);
+    word-break:break-all;
+}
+
+.user-dropdown-item{
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:11px 10px;
+    border:none;
+    background:none;
+    border-radius:10px;
+    font-family:'Poppins',sans-serif;
+    font-size:14px;
+    font-weight:500;
+    color:var(--text);
+    cursor:pointer;
+    transition:.2s;
+    text-align:left;
+}
+
+.user-dropdown-item:hover{
+    background:#f1f5f9;
+}
+
+.user-dropdown-item.danger{
+    color:var(--danger);
+}
+
+.user-dropdown-item.danger:hover{
+    background:#fee2e2;
+}
+
+body.dark .user-dropdown{
+    background:var(--card);
+}
+
+body.dark .user-dropdown-item:hover{
+    background:#0f172a;
+}
+
+body.dark .user-dropdown-item.danger:hover{
+    background:rgba(239,68,68,.15);
+}

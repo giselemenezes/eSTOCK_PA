@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: eSTOCK_postgres
+    environment:
+      POSTGRES_USER: eSTOCK_user
+      POSTGRES_PASSWORD: eSTOCK_password
+      POSTGRES_DB: eSTOCK_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eSTOCK_user -d eSTOCK_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: eSTOCK_backend
+    environment:
+      DATABASE_URL: postgresql://eSTOCK_user:eSTOCK_password@postgres:5432/eSTOCK_db
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      SECRET_KEY: ${SECRET_KEY:-your-secret-key-here}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+
+  frontend:
+    image: nginx:alpine
+    container_name: eSTOCK_frontend
+    ports:
+      - "80:80"
+    volumes:
+      - ./frontend/web:/usr/share/nginx/html
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
