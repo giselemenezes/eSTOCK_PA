@@ -1,45 +1,373 @@
-# 📦 eSTOCK - Sistema de Controle de Estoque
+#  eSTOCK
 
-## Descrição
-O eSTOCK é uma aplicação CRUD voltada para o domínio de controle de estoque em pequenos e médios mercados. A aplicação mantém uma base de dados relacional com produtos, fornecedores, pedidos e usuários, permitindo o cadastro de produtos via scanner de código de barras, o monitoramento de estoque em tempo real, a geração de alertas inteligentes (estoque baixo, produtos vencidos, alta demanda) e a preparação de pedidos automáticos com comparação de preços entre fornecedores.
+Sistema Inteligente de Controle de Estoque desenvolvido para a disciplina **Tópicos Avançados em Ciência da Computação XI**.
 
-A aplicação conta com um agente de IA (AIStockAgent) que converte perguntas em linguagem natural em consultas SQL, permitindo que o usuário obtenha informações do estoque sem escrever código.
+O objetivo do eSTOCK é substituir o controle manual de estoque por uma plataforma moderna, centralizada e inteligente, permitindo o gerenciamento de produtos, fornecedores, pedidos e alertas, além da utilização de Inteligência Artificial para consultas em linguagem natural.
 
-## Funcionalidades
-- ✅ **CRUD completo** de Produtos, Fornecedores, Pedidos e Usuários
-- ✅ **Scanner de código de barras** para cadastro rápido via mobile
-- ✅ **Alertas automáticos** (estoque baixo, produtos vencendo)
-- ✅ **Agente de IA** (AIStockAgent) que converte linguagem natural em SQL
-- ✅ **Sistema de autenticação** com dois perfis (Operador/Administrador)
-- ✅ **Comparação de preços** entre fornecedores
-- ✅ **Pedidos automáticos** com sugestão de compra
-- ✅ **Interface web responsiva** para painel administrativo
-- ✅ **Aplicação mobile complementar** para scanner
 
-## Tecnologias Utilizadas
+---
 
-### Frontend
-- **Web (painel principal)**: HTML/CSS e JS
-- **Mobile (scanner complementar)**: HTML/CSS e JS, com biblioteca zxingcpp para leitura de código de barras
-- **Interface de testes do agente de IA**: Streamlit (opcional)
+#  Sobre o Projeto
 
-### Backend / API
-- Python com FastAPI
-- SQLAlchemy (ORM)
+O eSTOCK foi desenvolvido para facilitar a gestão de estoque de pequenas e médias empresas.
 
-### Banco de Dados
-- PostgreSQL (produção)
-- SQLite (prototipagem inicial)
+O sistema centraliza todas as informações relacionadas ao estoque em um único ambiente, reduzindo erros operacionais e automatizando tarefas rotineiras.
 
-### Agente de IA
-- OpenAI SDK 1.54.3, modelo GPT-3.5
-- Prompt engineering para conversão de linguagem natural em SQL
+Além das funcionalidades tradicionais de um sistema CRUD, o projeto incorpora um agente de Inteligência Artificial capaz de transformar perguntas em linguagem natural em consultas SQL sobre o banco de dados.
 
-### Infraestrutura e Gestão
-- GitHub (versionamento)
-- Notion (gestão ágil / Scrum)
-- python-dotenv (variáveis de ambiente)
-- uvicorn (servidor ASGI)
-- Docker e Docker Compose (containerização)
+---
 
-## Estrutura do Projeto
+# ✨ Funcionalidades
+
+## Produtos
+
+- Cadastro
+- Edição
+- Exclusão
+- Consulta
+- Controle de estoque
+- Controle de validade
+- Código de barras
+
+---
+
+## Fornecedores
+
+- Cadastro
+- Consulta
+- Atualização
+- Exclusão
+- Informações de contato
+- Condições de pagamento
+
+---
+
+## Pedidos
+
+- Geração de pedidos
+- Aprovação
+- Rejeição
+- Histórico
+
+---
+
+## Alertas Inteligentes
+
+- Estoque baixo
+- Produtos próximos do vencimento
+- Alta demanda
+
+---
+
+## IA Assistant
+
+Perguntas em linguagem natural como:
+
+```
+Quais produtos estão vencendo?
+```
+
+```
+Mostre os produtos com estoque abaixo do mínimo
+```
+
+```
+Qual fornecedor possui mais produtos?
+```
+
+A IA converte automaticamente essas perguntas em SQL e retorna os resultados.
+
+---
+
+#  Autenticação
+
+O sistema possui autenticação utilizando:
+
+- JWT
+- Hash de senha com bcrypt
+- Controle de acesso
+
+---
+
+#  Interface
+
+O frontend foi desenvolvido utilizando:
+
+- HTML5
+- CSS3
+- JavaScript Vanilla
+
+Interface moderna contendo:
+
+- Dashboard
+- Login
+- Cadastro de usuários
+- Cards
+- Sidebar
+- Responsividade
+- Tema profissional
+
+---
+
+#  Tecnologias Utilizadas
+
+## Frontend
+
+- HTML5
+- CSS3
+- JavaScript
+
+---
+
+## Backend
+
+- Python
+- FastAPI
+- SQLAlchemy
+- Pydantic
+
+---
+
+## Banco de Dados
+
+- PostgreSQL
+
+---
+
+## Inteligência Artificial
+
+- OpenAI API
+
+---
+
+## Infraestrutura
+
+- Docker
+- Docker Compose
+
+---
+
+#  Estrutura do Projeto
+
+```
+eSTOCK
+│
+├── backend
+│   ├── app
+│   ├── requirements.txt
+│   └── Dockerfile
+│
+├── frontend
+│   ├── web
+│   └── mobile
+│
+├── docker-compose.yml
+│
+└── README.md
+```
+
+---
+
+#  Executando o Projeto
+
+## 1 Clone o repositório
+
+```bash
+git clone https://github.com/SEU-USUARIO/eSTOCK.git
+```
+
+---
+
+## 2 Entre na pasta
+
+```bash
+cd eSTOCK
+```
+
+---
+
+## 3 Configure o arquivo .env
+
+Exemplo:
+
+```
+DATABASE_URL=postgresql://eSTOCK_user:eSTOCK_password@postgres:5432/eSTOCK_db
+
+OPENAI_API_KEY=sua_chave
+
+SECRET_KEY=sua_chave_secreta
+```
+
+---
+
+## 4 Execute com Docker
+
+```bash
+docker compose up --build
+```
+
+---
+
+## Backend
+
+```
+http://localhost:8000
+```
+
+---
+
+## Documentação da API
+
+```
+http://localhost:8000/docs
+```
+
+---
+
+## Frontend
+
+```
+frontend/web/login.html
+```
+
+---
+
+#  Endpoints Principais
+
+## Produtos
+
+```
+GET /api/produtos
+
+POST /api/produtos
+
+PUT /api/produtos/{id}
+
+DELETE /api/produtos/{id}
+```
+
+---
+
+## Fornecedores
+
+```
+GET /api/fornecedores
+
+POST /api/fornecedores
+```
+
+---
+
+## Pedidos
+
+```
+GET /api/pedidos
+
+PUT /api/pedidos/{id}/status
+```
+
+---
+
+## Alertas
+
+```
+GET /api/alertas/ativos
+
+POST /api/alertas/verificar
+```
+
+---
+
+## IA
+
+```
+POST /api/ia/perguntar
+```
+
+---
+
+#  Arquitetura
+
+```
+Frontend
+
+      │
+
+      ▼
+
+FastAPI
+
+      │
+
+      ▼
+
+SQLAlchemy
+
+      │
+
+      ▼
+
+PostgreSQL
+
+      ▲
+
+      │
+
+OpenAI API
+```
+
+---
+
+#  Benefícios
+
+- Centralização das informações
+- Redução de erros
+- Controle de estoque
+- Controle de validade
+- Maior produtividade
+- Automação de consultas
+- Assistente inteligente
+
+---
+
+# 📚 Tecnologias
+
+| Tecnologia | Uso |
+|------------|-----|
+| HTML | Interface |
+| CSS | Estilização |
+| JavaScript | Frontend |
+| Python | Backend |
+| FastAPI | API REST |
+| SQLAlchemy | ORM |
+| PostgreSQL | Banco |
+| Docker | Containers |
+| JWT | Login |
+| OpenAI | IA |
+
+---
+
+#  Telas
+
+- Login
+- Cadastro
+- Dashboard
+- Produtos
+- Fornecedores
+- Pedidos
+- Alertas
+- Assistente IA
+
+---
+
+#  Desenvolvido por
+
+**Gisele Menezes**
+
+**Ingrid Ferreira**
+
+Disciplina:
+
+**Tópicos Avançados em Ciência da Computação XI**
+
+2026
